@@ -1,0 +1,52 @@
+{
+  "posts": [
+    {
+      "title": "The Future of Artificial Intelligence in 2025",
+      "desc": "Exploring how AI is transforming industries and reshaping the way we live and work in the modern world.",
+      "img": "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?fit=crop",
+      "date": "Jan 10, 2025",
+      "category": "Technology",
+      "id": "GvInt5uJvZw"
+    },
+    {
+      "title": "Angular 17 — What's New and What Changed",
+      "desc": "A deep dive into the latest Angular features including the new control flow syntax and improved signals.",
+      "img": "https://images.unsplash.com/photo-1627398242454-45a1465c2479?fit=crop",
+      "date": "Feb 3, 2025",
+      "category": "Web Dev",
+      "id": "Knm60YBvldg"
+    },
+    {
+      "title": "UI Trends Every Designer Should Know in 2025",
+      "desc": "From glassmorphism to brutalist layouts — the design movements defining the digital landscape this year.",
+      "img": "https://images.unsplash.com/photo-1561070791-2526d30994b5?fit=crop",
+      "date": "Mar 18, 2025",
+      "category": "Design",
+      "id": "vhTIK7e0lHs"
+    },
+    {
+      "title": "Cybersecurity Threats You Can't Ignore This Year",
+      "desc": "From ransomware attacks to AI-powered phishing — here's what every developer and business needs to watch out for.",
+      "img": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?fit=crop",
+      "date": "Apr 5, 2025",
+      "category": "Security",
+      "id": "ntLQZNPyaM4"
+    },
+    {
+      "title": "React Native vs Flutter — Which Should You Pick?",
+      "desc": "A practical comparison of the two biggest cross-platform mobile frameworks to help you make the right choice.",
+      "img": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?fit=crop",
+      "date": "Apr 22, 2025",
+      "category": "Mobile",
+      "id": "BhYanhCYNkg"
+    },
+    {
+      "title": "omnia",
+      "desc": "1233333333333333333333333333",
+      "img": "/Images/photo_2026-05-17_23-39-22.jpg",
+      "date": "May 23, 2026",
+      "id": "AUMPWg61Bxo"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

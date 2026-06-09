@@ -1,0 +1,92 @@
+<form class="card border rounded-4 shadow-sm mb-5" [formGroup]="myForm">
+  <div class="card-header bg-white border-bottom d-flex align-items-center gap-2 py-3 px-4">
+    <span class="badge bg-primary text-uppercase fw-bold" style="font-size:10px;letter-spacing:.1em">New</span>
+    <span class="fw-semibold">Create a Post</span>
+  </div>
+
+  <div class="card-body p-4 d-flex flex-column gap-4">
+
+   
+    <div>
+      <label for="title" class="form-label text-uppercase fw-bold text-secondary"
+             style="font-size:11px;letter-spacing:.07em">Title</label>
+      <input type="text" id="title"
+             class="form-control bg-light border rounded-3 py-2 px-3"
+             [class.is-invalid]="formTitleInvalid && myForm.get('title')?.touched"
+             [class.is-valid]="!formTitleInvalid && myForm.get('title')?.touched"
+             placeholder="Enter post title" formControlName="title">
+
+      @if (!myForm.get('title')?.value) {
+        <p></p>
+      } @else if (formTitleInvalid) {
+        <p class="text-danger small mt-1">
+          @if (formTitleInvalid?.['required']) { Title is required. }
+          @else if (formTitleInvalid?.['minlength']) {
+            Too short — must be at least 5 characters
+            ({{ myForm.get('title')?.errors?.['minlength']?.actualLength }}/5).
+          }
+        </p>
+      } @else {
+        <p class="text-success small mt-1">Title is valid ✓</p>
+      }
+    </div>
+
+    
+    <div>
+      <label for="desc" class="form-label text-uppercase fw-bold text-secondary"
+             style="font-size:11px;letter-spacing:.07em">Description</label>
+      <textarea id="desc"
+                class="form-control bg-light border rounded-3 py-2 px-3"
+                [class.is-invalid]="formDescInvalid && myForm.get('desc')?.touched"
+                [class.is-valid]="!formDescInvalid && myForm.get('desc')?.touched"
+                rows="4" placeholder="Write your post description..."
+                formControlName="desc"></textarea>
+
+      @if (!myForm.get('desc')?.value) {
+        <p></p>
+      } @else if (formDescInvalid) {
+        <p class="text-danger small mt-1">
+          @if (formDescInvalid?.['required']) { Description is required. }
+          @else if (formDescInvalid?.['minlength']) {
+            Too short — min 20 characters
+            ({{ myForm.get('desc')?.errors?.['minlength']?.actualLength }}/20).
+          }
+          @else if (formDescInvalid?.['maxlength']) { Too long — max 500 characters. }
+        </p>
+      } @else {
+        <p class="text-success small mt-1">Description is valid ✓</p>
+      }
+    </div>
+
+    
+    <div>
+      <label class="form-label text-uppercase fw-bold text-secondary"
+             style="font-size:11px;letter-spacing:.07em">
+        Image <span class="fw-normal text-muted text-lowercase" style="letter-spacing:0">(optional)</span>
+      </label>
+      <label class="d-flex align-items-center gap-3 p-3 border border-2 border-dashed rounded-3 bg-light cursor-pointer">
+        <input type="file" class="d-none" accept="image/*" (change)="onImageChange($event)">
+        <span class="d-flex align-items-center justify-content-center rounded-3 bg-primary bg-opacity-10"
+              style="width:38px;height:38px;flex-shrink:0">
+          <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="#1a56db">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5"/>
+          </svg>
+        </span>
+        <span class="d-flex flex-column">
+          <span class="fw-medium" style="font-size:14px">Click to upload image</span>
+          <small class="text-secondary">PNG, JPG, WEBP — max 10 MB</small>
+        </span>
+      </label>
+    </div>
+
+    <button class="btn btn-primary w-100 fw-semibold py-3 rounded-3 d-flex align-items-center justify-content-center gap-2"
+            (click)="submit()">
+      Publish Post
+      <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke-width="2.2">
+        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/>
+      </svg>
+    </button>
+
+  </div>
+</form>

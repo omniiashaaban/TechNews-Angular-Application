@@ -1,0 +1,8 @@
+/* تنسيق الكروت لتكون متناسقة */
+.post-card {
+  border-radius: 12px;
+  background-color: #ffffff;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05) !important;
+}
+
